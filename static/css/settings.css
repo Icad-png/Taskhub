@@ -1,0 +1,103 @@
+/* --- settings.css --- */
+:root {
+    --keep-bg: #f1f3f4;
+    --keep-card-border: #dadce0;
+    --primary-blue: #1a73e8;
+    --text-dark: #3c4043;
+    --danger-red: #d93025;
+}
+
+body {
+    background-color: var(--keep-bg);
+    color: var(--text-dark);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Card Styling ala Google Keep */
+.card {
+    border: 1px solid var(--keep-card-border);
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--keep-card-border);
+    font-size: 0.95rem;
+    color: #5f6368;
+}
+
+/* Customizing Switches & Inputs */
+.form-check-input:checked {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.form-control[readonly] {
+    background-color: #f8f9fa;
+    border-color: #e8eaed;
+    color: #5f6368;
+    font-size: 0.9rem;
+}
+
+/* Segmented Control (Card vs Table View) */
+.btn-group .btn-outline-primary {
+    border-color: var(--keep-card-border);
+    color: #5f6368;
+    font-weight: 500;
+}
+
+.btn-group .btn-check:checked + .btn-outline-primary {
+    background-color: #e8f0fe;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+/* Danger Zone */
+.border-danger {
+    border: 1px solid #f28b82 !important;
+}
+
+/* ==========================================
+   DARK MODE OVERRIDES (Global)
+   ========================================== */
+body.dark-mode {
+    --keep-bg: #202124;
+    --text-dark: #e8eaed;
+    --keep-card-border: #5f6368;
+}
+
+body.dark-mode .card {
+    background-color: #2d2e31;
+    color: #e8eaed;
+}
+
+body.dark-mode .card-header {
+    background-color: #35363a !important;
+    color: #bdc1c6;
+    border-bottom-color: #5f6368;
+}
+
+body.dark-mode .form-control[readonly],
+body.dark-mode .form-select {
+    background-color: #3c4043;
+    border-color: #5f6368;
+    color: #e8eaed;
+}
+
+body.dark-mode .btn-group .btn-outline-primary {
+    border-color: #5f6368;
+    color: #bdc1c6;
+}
+
+body.dark-mode .btn-group .btn-check:checked + .btn-outline-primary {
+    background-color: rgba(138, 180, 248, 0.1);
+    color: #8ab4f8;
+    border-color: #8ab4f8;
+}
+
+body.dark-mode .modal-content {
+    background-color: #2d2e31;
+    color: #e8eaed;
+    border: 1px solid #5f6368;
+}

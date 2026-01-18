@@ -1,0 +1,123 @@
+/* Import Google Font agar lebih modern (opsional) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* GANTI URL INI dengan gambar background gelap Anda sendiri */
+    background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    background-color: #111; /* Fallback color */
+}
+
+/* --- 1. Pembungkus Utama & Animasi Border Berputar --- */
+.login-wrapper {
+    position: relative;
+    width: 400px;
+    /* Membuat sudut melengkung pada wrapper */
+    border-radius: 20px;
+    /* Penting! Sembunyikan bagian animasi yang keluar dari kotak */
+    overflow: hidden;
+    padding: 4px; /* Ketebalan border animasi */
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Ini adalah elemen semu yang berputar di belakang kotak untuk menciptakan efek border berjalan */
+.login-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Gradasi warna-warni. Ubah warna di sini jika ingin beda */
+    background: conic-gradient(
+        transparent, 
+        rgba(0, 212, 255, 1), 
+        rgba(255, 0, 212, 1), 
+        rgba(0, 212, 255, 1), 
+        transparent
+    );
+    /* Animasi berputar terus menerus */
+    animation: rotateBorder 4s linear infinite;
+    z-index: 0; /* Taruh di paling belakang */
+}
+
+@keyframes rotateBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* --- 2. Kotak Kaca Bagian Dalam (Glassmorphism) --- */
+.login-box {
+    position: relative;
+    background: rgba(0, 0, 0, 0.6); /* Warna dasar hitam transparan */
+    border-radius: 16px; /* Sedikit lebih kecil dari wrapper */
+    /* Efek Blur Kaca */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 1; /* Pastikan ini di atas animasi border */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Garis halus di dalam */
+}
+
+
+/* --- 3. Tipografi & Teks Gradasi --- */
+.gradient-text {
+    background: linear-gradient(45deg, #00d4ff, #ff00d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.6) !important;
+    transition: 0.3s;
+}
+
+a.text-white-50:hover {
+    color: #00d4ff !important;
+}
+
+
+/* --- 4. Kustomisasi Input Bootstrap --- */
+/* Menghilangkan border default Bootstrap dan membuat background transparan */
+.form-control, .input-group-text {
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    padding-left: 10px;
+}
+
+/* Mengubah warna placeholder */
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Efek saat input diklik (Focus state) */
+.form-control:focus {
+    background: transparent;
+    box-shadow: none;
+    border-bottom-color: #00d4ff; /* Warna biru neon saat aktif */
+    color: white;
+}
+
+/* Ubah warna ikon saat input di sebelahnya fokus */
+.input-group:focus-within .input-group-text {
+    color: #00d4ff !important;
+}
+
+
+/* --- 5. Tombol Login Gradasi --- */
+.btn-gradient {
+    background: linear-gradient(45deg, #00d4ff, #ff00d4);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px); /* Efek naik sedikit */
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4); /* Efek glow saat hover */
+    color: white;
+}

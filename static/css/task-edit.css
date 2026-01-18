@@ -1,0 +1,80 @@
+/* task-edit.css */
+:root {
+    --edit-primary: #6610f2;
+    --bg-light: #f4f7fe;
+}
+
+body {
+    /* --- UPDATE BACKGROUND MENARIK --- */
+    background-color: var(--bg-light);
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(263, 100%, 95%, 1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(220, 100%, 94%, 1) 0, transparent 50%);
+    background-attachment: fixed;
+    /* --------------------------------- */
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+.edit-container {
+    max-width: 700px;
+    margin: 4rem auto;
+    padding: 0 20px;
+}
+
+.card-edit {
+    border: none;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(102, 16, 242, 0.05);
+}
+
+.btn-update {
+    background: linear-gradient(45deg, #6610f2, #4e73df);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+/* --- Dark Mode Ambient Light - Edit Tugas --- */
+body.dark-mode {
+    background-color: #0b0a12;
+    /* Pendaran Indigo dan Biru */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(102, 16, 242, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(78, 115, 223, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+body.dark-mode .card-edit {
+    /* Glassmorphism pekat */
+    background: rgba(25, 23, 33, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    /* Border bercahaya Indigo */
+    border: 1px solid rgba(102, 16, 242, 0.3);
+    /* Ambient Glow Ungu/Indigo */
+    box-shadow: 0 0 40px rgba(102, 16, 242, 0.2), 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode h3 {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(102, 16, 242, 0.5);
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+body.dark-mode .form-control:focus {
+    border-color: #6610f2;
+    box-shadow: 0 0 12px rgba(102, 16, 242, 0.4);
+}

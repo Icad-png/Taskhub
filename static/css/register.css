@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f0f0f;
+    background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.login-wrapper {
+    position: relative;
+    width: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 3px;
+}
+
+.login-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, #00d4ff, #ff00d4, #00d4ff, transparent);
+    animation: rotateBorder 4s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.login-box {
+    position: relative;
+    background: rgba(10, 10, 10, 0.9);
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+    z-index: 1;
+}
+
+.gradient-text {
+    background: linear-gradient(45deg, #00d4ff, #ff00d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+}
+
+.form-control {
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    color: white !important;
+}
+
+.form-control:focus {
+    background: transparent;
+    box-shadow: none;
+    border-bottom-color: #00d4ff;
+}
+
+.btn-gradient {
+    background: linear-gradient(45deg, #00d4ff, #ff00d4);
+    border: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-gradient:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    transform: scale(1.02);
+}

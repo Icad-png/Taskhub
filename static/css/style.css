@@ -1,0 +1,207 @@
+/* Custom Variables - Google Keep Palette */
+:root {
+    --keep-bg: #f1f3f4; /* Abu-abu sangat muda khas Google */
+    --keep-card-border: #dadce0;
+    --primary-blue: #1a73e8; /* Biru Google */
+    --text-dark: #3c4043;
+    --high-priority: #f28b82; /* Pastel Red */
+    --medium-priority: #fff475; /* Pastel Yellow */
+    --low-priority: #ccff90; /* Pastel Green */
+}
+
+body {
+    background-color: var(--keep-bg);
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* Navbar Minimalis */
+.navbar {
+    background-color: #fff !important;
+    border-bottom: 1px solid var(--keep-card-border);
+    box-shadow: none;
+}
+
+.navbar-brand {
+    color: #5f6368 !important;
+    font-size: 1.4rem;
+}
+
+/* Container Dashboard */
+.dashboard-header {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+}
+
+/* Task Card Style ala Google Keep */
+.task-card {
+    border: 1px solid var(--keep-card-border);
+    border-radius: 8px; /* Lebih kotak tapi halus */
+    transition: box-shadow 0.2s ease-in-out;
+    background: #fff;
+    padding: 0.5rem;
+}
+
+.task-card:hover {
+    transform: none; /* Google Keep tidak melayang tinggi */
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.302), 0 1px 3px 1px rgba(60,64,67,0.149);
+}
+
+/* Priority Badges - Warna Soft */
+.badge {
+    font-weight: 500;
+    color: #3c4043;
+    border-radius: 4px;
+}
+
+.badge-priority-high { background-color: var(--high-priority); }
+.badge-priority-medium { background-color: var(--medium-priority); }
+.badge-priority-low { background-color: var(--low-priority); }
+
+.status-label {
+    font-size: 0.75rem;
+    color: #70757a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Whitespace & Typography */
+.card-title {
+    font-size: 1.1rem;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #5f6368;
+    line-height: 1.5;
+}
+
+.deadline-text {
+    font-size: 0.85rem;
+    color: #80868b;
+    margin-top: 1rem;
+}
+
+.card-footer {
+    background: transparent;
+    border: none;
+    padding: 1rem 0.5rem;
+}
+
+/* Button Minimalis */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Efek Hover Lingkaran pada Tombol Menu */
+.hover-bg:hover {
+    background-color: #f1f3f4 !important;
+    transition: 0.2s;
+}
+
+/* Sidebar Styling */
+.offcanvas {
+    width: 280px !important; /* Lebar Sidebar */
+    background-color: #ffffff;
+}
+
+.list-group-item {
+    font-weight: 500;
+    color: #3c4043;
+    padding-left: 24px !important;
+    transition: 0.2s;
+}
+
+.list-group-item:hover {
+    background-color: #f1f3f4;
+}
+
+/* Navigasi Aktif */
+.active-nav {
+    background-color: #e8f0fe !important;
+    color: #1967d2 !important;
+    border-radius: 0 50px 50px 0; /* Membuat ujung melengkung ala Google */
+    margin-right: 12px;
+}
+
+.list-group-item i {
+    width: 20px;
+    text-align: center;
+}
+
+/* --- Pengaturan Dark Mode dengan Ambient Light --- */
+body.dark-mode {
+    --keep-bg: #0f1115; /* Latar belakang lebih pekat agar pendaran terlihat */
+    --keep-text: #ffffff;
+    --keep-card-border: rgba(255, 255, 255, 0.1);
+    --text-dark: #e8eaed;
+    
+    /* Pola Ambient Light Random (Mesh Gradient) */
+    background-color: var(--keep-bg);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(26, 115, 232, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(102, 16, 242, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(0, 212, 255, 0.05) 0px, transparent 50%),
+        radial-gradient(at 80% 100%, rgba(78, 115, 223, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+/* Navbar dengan efek Glassmorphism */
+body.dark-mode .navbar {
+    background-color: rgba(32, 33, 36, 0.7) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .navbar-brand {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(26, 115, 232, 0.5);
+}
+
+/* Kartu Tugas dengan Efek Ambient Glow */
+body.dark-mode .task-card {
+    background-color: rgba(45, 46, 49, 0.6); /* Transparan agar cahaya tembus */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    /* Ambient Glow di sekeliling kartu */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Glow spesifik berdasarkan prioritas saat Hover */
+body.dark-mode .task-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Detail Teks dalam Dark Mode */
+body.dark-mode .card-text, 
+body.dark-mode .deadline-text,
+body.dark-mode .text-muted {
+    color: #bdc1c6 !important;
+}
+
+body.dark-mode .offcanvas {
+    background-color: rgba(32, 33, 36, 0.95);
+    backdrop-filter: blur(15px);
+    color: #ffffff;
+}
+
+body.dark-mode .list-group-item {
+    background-color: transparent;
+    color: #e8eaed;
+}
+
+body.dark-mode .active-nav {
+    background-color: rgba(26, 115, 232, 0.2) !important;
+    border-right: 4px solid var(--primary-blue);
+}

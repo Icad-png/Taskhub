@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Tugas - TaskHub</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/task-edit.css' %}">
+</head>
+<body class="{% if request.session.theme == 'dark' %}dark-mode{% endif %}">
+
+    <div class="container">
+        <div class="edit-container">
+            
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'index' %}">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit Tugas</li>
+                </ol>
+            </nav>
+
+            <div class="card card-edit">
+                <div class="mb-4 text-center">
+                    <h3 class="fw-bold">Edit Detail Tugas</h3>
+                    <p class="text-muted">Perbarui informasi tugas kuliah Anda.</p>
+                </div>
+
+                <form action="{% url 'task_edit' task.id %}" method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" name="title" class="form-control" id="title" value="{{ task.title }}" placeholder="Judul Tugas" required>
+                        <label for="title">Judul Tugas</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <textarea name="desc" class="form-control" id="desc" placeholder="Deskripsi Tugas" style="height: 100px">{{ task.description }}</textarea>
+                        <label for="desc">Deskripsi</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="time" name="alarm_time" class="form-control" id="taskTime" value="{{ task.alarm_time|time:'H:i' }}" required>
+                        <label for="taskTime">Waktu Pengingat (Alarm)</label>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-floating">
+                                <input type="date" name="deadline" class="form-control" id="deadline" value="{{ task.deadline|date:'Y-m-d' }}" required>
+                                <label for="deadline">Deadline</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="form-floating">
+                                <select name="priority" class="form-select" id="priority">
+                                    <option value="Low" {% if task.priority == 'Low' %}selected{% endif %}>Low</option>
+                                    <option value="Medium" {% if task.priority == 'Medium' %}selected{% endif %}>Medium</option>
+                                    <option value="High" {% if task.priority == 'High' %}selected{% endif %}>High</option>
+                                </select>
+                                <label for="priority">Prioritas</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Status Tugas</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="statusBelum" value="Belum Selesai" {% if task.status == 'Belum Selesai' %}checked{% endif %}>
+                                <label class="form-check-label" for="statusBelum">Belum Selesai</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="statusSelesai" value="Selesai" {% if task.status == 'Selesai' %}checked{% endif %}>
+                                <label class="form-check-label" for="statusSelesai">Selesai</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a href="{% url 'task_delete' task.id %}" class="btn text-danger fw-semibold border-0" onclick="return confirm('Hapus tugas ini?')">Hapus Tugas</a>
+                        
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'index' %}" class="btn btn-light px-4 border">Batal</a>
+                            <button type="submit" class="btn btn-update shadow-sm">Simpan Perubahan</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/utils.js' %}"></script>
+</body>
+</html>
